@@ -1,6 +1,6 @@
-extends Node
+﻿extends Node
 
-# ── Wave Spawner ──────────────────────────────────────────────────────────────
+# â”€â”€ Wave Spawner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 # Spawns enemies in increasing waves.  Connects each enemy's `died` signal
 # to Main.register_kill() so the kill counter stays accurate.
 #
@@ -8,8 +8,8 @@ extends Node
 #   Chasers:  2 + wave_number   (grows every wave)
 #   Shooters: floor((wave-1)/2) (first shooter appears wave 2)
 
-const WAVE_INTERVAL  := 14.0   # seconds between waves
-const SPAWN_MARGIN   := 35     # pixels outside viewport edge
+const WAVE_INTERVAL = 14.0   # seconds between waves
+const SPAWN_MARGIN = 35     # pixels outside viewport edge
 
 @export var viewport_size : Vector2 = Vector2(1024, 640)
 

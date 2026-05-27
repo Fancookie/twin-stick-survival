@@ -1,12 +1,12 @@
-extends CharacterBody2D
+﻿extends CharacterBody2D
 
-# ── Player ────────────────────────────────────────────────────────────────────
+# â”€â”€ Player â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 # WASD movement, mouse-aimed shooting, hit-flash + invincibility frames.
 
-const SPEED       := 220.0
-const MAX_HP      := 5
-const IFRAMES_DUR := 0.8    # seconds of invincibility after a hit
-const FIRE_RATE   := 0.18   # seconds between shots
+const SPEED = 220.0
+const MAX_HP = 5
+const IFRAMES_DUR = 0.8    # seconds of invincibility after a hit
+const FIRE_RATE = 0.18   # seconds between shots
 
 var hp            := MAX_HP
 var iframes_timer := 0.0
@@ -29,7 +29,7 @@ func _physics_process(delta: float) -> void:
 	if dead:
 		return
 
-	# ── Movement (WASD / arrow keys) ──────────────────────────────────────
+	# â”€â”€ Movement (WASD / arrow keys) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 	var dir := Vector2(
 		Input.get_axis("ui_left",  "ui_right"),
 		Input.get_axis("ui_up",    "ui_down")
@@ -41,16 +41,16 @@ func _physics_process(delta: float) -> void:
 	position.x = clamp(position.x, 12.0, 1012.0)
 	position.y = clamp(position.y, 12.0, 628.0)
 
-	# ── Aim toward mouse ──────────────────────────────────────────────────
+	# â”€â”€ Aim toward mouse â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 	gun_pivot.look_at(get_global_mouse_position())
 
-	# ── Shoot (hold left mouse button) ───────────────────────────────────
+	# â”€â”€ Shoot (hold left mouse button) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 	fire_timer = max(fire_timer - delta, 0.0)
 	if Input.is_action_pressed("shoot") and fire_timer <= 0.0:
 		_fire()
 		fire_timer = FIRE_RATE
 
-	# ── Iframes blink ─────────────────────────────────────────────────────
+	# â”€â”€ Iframes blink â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 	iframes_timer = max(iframes_timer - delta, 0.0)
 	if iframes_timer > 0.0:
 		body_poly.modulate.a = 0.35 if fmod(iframes_timer, 0.14) > 0.07 else 1.0

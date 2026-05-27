@@ -1,11 +1,11 @@
-extends Node
+﻿extends Node
 
-# ── Game state machine ────────────────────────────────────────────────────────
-# States: "playing" → "win" | "lose"
+# â”€â”€ Game state machine â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# States: "playing" â†’ "win" | "lose"
 # On win/lose: pause the tree (freezes all enemies/bullets), show overlay.
 # Any key/click restarts.
 
-const SURVIVE_SECONDS := 90.0
+const SURVIVE_SECONDS = 90.0
 
 var _elapsed    := 0.0
 var _state      := "playing"
@@ -40,7 +40,7 @@ func _process(delta: float) -> void:
 func register_kill() -> void:
 	_kill_count += 1
 
-# ── Signal handlers ───────────────────────────────────────────────────────────
+# â”€â”€ Signal handlers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 func _on_hp_changed(new_hp: int) -> void:
 	_refresh_hp(new_hp)
@@ -54,15 +54,15 @@ func _on_wave_started(n: int) -> void:
 	var tw := create_tween()
 	tw.tween_property(_wave_label, "modulate:a", 0.0, 1.8).set_delay(1.2)
 
-# ── HP display ────────────────────────────────────────────────────────────────
+# â”€â”€ HP display â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 func _refresh_hp(hp: int) -> void:
-	# ASCII hearts — no special font needed
+	# ASCII hearts â€” no special font needed
 	var full  := "o".repeat(hp)
 	var empty := ".".repeat(_player.MAX_HP - hp)
 	_hp_label.text = "HP  [" + full + empty + "]"
 
-# ── End states ────────────────────────────────────────────────────────────────
+# â”€â”€ End states â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 func _win() -> void:
 	_state = "win"
@@ -76,7 +76,7 @@ func _lose() -> void:
 	get_tree().paused = true
 	_lose_screen.show()
 
-# ── Restart ───────────────────────────────────────────────────────────────────
+# â”€â”€ Restart â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 func _input(event: InputEvent) -> void:
 	if _state == "playing":

@@ -1,6 +1,6 @@
-extends CharacterBody2D
+﻿extends CharacterBody2D
 
-# ── Enemy Shooter — Flee + Strafe + Shoot ────────────────────────────────────
+# â”€â”€ Enemy Shooter â€” Flee + Strafe + Shoot â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 #
 # FLEE (Reynolds 1987):
 #   desired_velocity = normalize(position - target) * max_speed
@@ -15,19 +15,19 @@ extends CharacterBody2D
 # SHOOT:
 #   When player is within SHOOT_RADIUS and fire_timer has elapsed,
 #   spawn an EnemyBullet aimed at the player's current position.
-#   (Predictive aiming is a stretch goal — current impl is simple direct aim.)
+#   (Predictive aiming is a stretch goal â€” current impl is simple direct aim.)
 
-const SPEED        := 72.0
-const FLEE_RADIUS  := 155.0
-const SHOOT_RADIUS := 310.0
-const FIRE_RATE    := 1.7
-const DAMAGE       := 1
+const SPEED = 72.0
+const FLEE_RADIUS = 155.0
+const SHOOT_RADIUS = 310.0
+const FIRE_RATE = 1.7
+const DAMAGE = 1
 
-var hp         := 2       # two hits to kill — telegraphs durability to player
+var hp         := 2       # two hits to kill â€” telegraphs durability to player
 var _player    : Node2D = null
 var _fire_timer: float
 
-# Strafe direction flipped per instance → avoids all shooters circling identically
+# Strafe direction flipped per instance â†’ avoids all shooters circling identically
 var _strafe_sign := 1.0
 
 var _enemy_bullet_scene := preload("res://scenes/EnemyBullet.tscn")
@@ -51,7 +51,7 @@ func _physics_process(delta: float) -> void:
 	var to_player := _player.global_position - global_position
 	var dist      := to_player.length()
 
-	# ── Flee / Strafe ─────────────────────────────────────────────────────
+	# â”€â”€ Flee / Strafe â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 	var steer: Vector2
 	if dist < FLEE_RADIUS:
 		steer = -to_player.normalized()                               # flee
@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 	# Always face the player (gun must track, body follows movement)
 	look_at(_player.global_position)
 
-	# ── Shoot ─────────────────────────────────────────────────────────────
+	# â”€â”€ Shoot â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 	if dist < SHOOT_RADIUS and _fire_timer <= 0.0:
 		_shoot()
 		_fire_timer = FIRE_RATE

@@ -1,6 +1,6 @@
-extends CharacterBody2D
+﻿extends CharacterBody2D
 
-# ── Enemy Chaser — Seek + Separation ─────────────────────────────────────────
+# â”€â”€ Enemy Chaser â€” Seek + Separation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 #
 # SEEK (Reynolds 1987):
 #   desired_velocity = normalize(target - position) * max_speed
@@ -15,12 +15,12 @@ extends CharacterBody2D
 # and normalised before applying speed, so the enemy never goes faster
 # than SPEED regardless of how many repulsion vectors are summed.
 
-const SPEED              := 95.0
-const SEPARATION_RADIUS  := 46.0
-const SEPARATION_WEIGHT  := 1.6
-const CONTACT_RANGE      := 22.0   # pixels — melee damage range
-const CONTACT_COOLDOWN   := 0.75   # seconds between damage ticks
-const DAMAGE             := 1
+const SPEED = 95.0
+const SEPARATION_RADIUS = 46.0
+const SEPARATION_WEIGHT = 1.6
+const CONTACT_RANGE = 22.0   # pixels â€” melee damage range
+const CONTACT_COOLDOWN = 0.75   # seconds between damage ticks
+const DAMAGE = 1
 
 var hp             := 1
 var _player        : Node2D = null
@@ -38,11 +38,11 @@ func _physics_process(delta: float) -> void:
 
 	_contact_timer = max(_contact_timer - delta, 0.0)
 
-	# ── Seek ──────────────────────────────────────────────────────────────
+	# â”€â”€ Seek â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 	var to_player := _player.global_position - global_position
 	var seek      := to_player.normalized()
 
-	# ── Separation ────────────────────────────────────────────────────────
+	# â”€â”€ Separation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 	var sep := Vector2.ZERO
 	for e: Node in get_tree().get_nodes_in_group("enemies"):
 		if e == self:
@@ -53,7 +53,7 @@ func _physics_process(delta: float) -> void:
 			# Repulsion: strongest at dist=0, zero at dist=SEPARATION_RADIUS
 			sep += diff.normalized() * (1.0 - dist / SEPARATION_RADIUS)
 
-	# ── Combine & move ────────────────────────────────────────────────────
+	# â”€â”€ Combine & move â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 	var combined := seek + sep * SEPARATION_WEIGHT
 	velocity = combined.normalized() * SPEED if combined.length() > 0.01 else Vector2.ZERO
 	move_and_slide()
@@ -62,7 +62,7 @@ func _physics_process(delta: float) -> void:
 	if velocity.length_squared() > 1.0:
 		rotation = velocity.angle()
 
-	# ── Melee damage (distance-based — reliable across all overlap states) ─
+	# â”€â”€ Melee damage (distance-based â€” reliable across all overlap states) â”€
 	if to_player.length() < CONTACT_RANGE and _contact_timer <= 0.0:
 		_player.take_damage(DAMAGE)
 		_contact_timer = CONTACT_COOLDOWN

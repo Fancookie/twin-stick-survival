@@ -1,9 +1,9 @@
-extends Area2D
+﻿extends Area2D
 
-# Player bullet — travels forward, destroys on enemy contact or after lifetime.
+# Player bullet â€” travels forward, destroys on enemy contact or after lifetime.
 
-const SPEED    := 540.0
-const LIFETIME := 1.5
+const SPEED = 540.0
+const LIFETIME = 1.5
 
 var _timer := 0.0
 
