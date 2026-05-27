@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://player00001"]
+
+[ext_resource type="Script" path="res://scripts/Player.gd" id="1_player"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 10.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="Body" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-10, -9, 13, 0, -10, 9)
+color = Color(0.35, 0.85, 1.0, 1.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_player")
+
+[node name="GunPivot" type="Node2D" parent="."]
+
+[node name="BulletSpawn" type="Marker2D" parent="GunPivot"]
+position = Vector2(14, 0)
