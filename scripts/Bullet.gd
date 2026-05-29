@@ -1,6 +1,6 @@
-﻿extends Area2D
+extends Area2D
 
-# Player bullet â€” travels forward, destroys on enemy contact or after lifetime.
+# Player bullet - travels forward, destroys on enemy contact or timeout.
 
 const SPEED = 540.0
 const LIFETIME = 1.5
@@ -12,7 +12,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	position += Vector2(SPEED * delta, 0.0).rotated(rotation)
-	_timer   += delta
+	_timer += delta
 	if _timer >= LIFETIME:
 		queue_free()
 
