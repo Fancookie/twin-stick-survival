@@ -58,6 +58,8 @@ shape = SubResource("Shape_RightWall")
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(512, 320)
 
+[node name="EnemyLayer" type="Node2D" parent="."]
+
 [node name="UI" type="CanvasLayer" parent="."]
 layer = 1
 process_mode = 3

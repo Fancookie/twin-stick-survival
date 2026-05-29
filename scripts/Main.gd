@@ -19,8 +19,9 @@ var _wave_timer  := 1.5   # first wave fires after 1.5 s
 var _chaser_scene  := preload("res://scenes/EnemyChaser.tscn")
 var _shooter_scene := preload("res://scenes/EnemyShooter.tscn")
 
-@onready var _player      = $Player
-@onready var _hp_label    = $UI/UIRoot/TopBar/HPLabel
+@onready var _player       = $Player
+@onready var _enemy_layer  = $EnemyLayer
+@onready var _hp_label     = $UI/UIRoot/TopBar/HPLabel
 @onready var _score_label = $UI/UIRoot/TopBar/ScoreLabel
 @onready var _timer_label = $UI/UIRoot/TopBar/TimerLabel
 @onready var _wave_label  = $UI/UIRoot/WaveLabel
@@ -64,11 +65,11 @@ func _spawn_wave(n: int) -> void:
 
 func _spawn(scene: PackedScene) -> void:
 	var e := scene.instantiate()
+	_enemy_layer.add_child(e)
 	e.global_position = _random_edge_point()
-	add_child(e)                         # add to Main directly — no duck-typing
-	e.set("_player", _player)            # hand player ref directly
+	e.set("_player", _player)
 	if e.has_signal("died"):
-		e.died.connect(register_kill)    # register_kill is on this same node
+		e.died.connect(register_kill)
 
 func _random_edge_point() -> Vector2:
 	var m := float(SPAWN_MARGIN)
